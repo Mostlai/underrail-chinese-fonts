@@ -1,0 +1,62 @@
+Underrail 苹方简体字体包 v2 / PingFang SC Regular
+制作日期：2026-12-02
+
+第一版升级说明
+v2 修正旧字宽造成的英文数字拥挤，并改用超采样抗锯齿。
+如果已经安装第一版，先从最初备份还原原汉化字体，再安装 v2；不要用第一版作为原字体备份。
+
+适用范围
+以 C 版汉化 0.6.1 Beta 的 73 个字体资源为模板制作。
+不包含汉化文本，不需要 UnderRailWorks，也不需要在 Windows 上安装苹方字体。
+其他汉化版本的字体结构可能不同，尚未验证。
+请关闭游戏后安装或还原。
+
+手动安装（Windows / Wine / CrossOver / Proton 均可）
+1. 找到包含 underrail.exe 的游戏根目录。
+2. 将游戏原来的 data/fonts 文件夹完整复制到别处，作为备份。
+3. 把本包 data/fonts 中的 73 个 .xnb 文件复制到游戏 data/fonts，覆盖同名文件。
+   不要将本包的 fonts 文件夹替换掉整个原文件夹；只覆盖这 73 个同名文件。
+4. 重新启动游戏。无需修改语言设置，继续使用原有汉化语言。
+5. 还原时，将步骤 2 备份的同名字体文件复制回游戏 data/fonts。
+
+Windows 可选自动安装
+在解压后的文件夹打开 PowerShell，执行：
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Install.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Underrail"
+将路径换成你的实际游戏目录。
+脚本核对原字体是否匹配，全部备份后再安装，完成后会输出备份路径。
+遇到不认识的字体会停止，不会覆盖；请先核实汉化版本。
+安装错误会尝试从本次备份还原。
+
+自动还原（把两处路径换成实际路径）
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Restore.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Underrail" -BackupPath "D:\SteamLibrary\steamapps\common\Underrail\FontBackups\PingFang-时间戳"
+备份保留在游戏目录 FontBackups 中，不会自动删除。
+
+字体和排版
+- 使用PingFang SC Regular 渲染，未附带原始 TTC 字体文件。
+- 与 C 版汉化一样，73 个文件实际分为两套字形：13px 和 19px，行高分别为 16 和 22px。
+- 使用苹方自身的自然字宽和左右留白，不再将英文数字挤进旧字体格；保留原行高、spacing 和默认替代字符。
+- 字宽发生变化，长文本换行及固定控件边界需要游戏内确认。
+- 使用 4 倍超采样渲染后缩小至目标字号，保留字形比例；使用预乘 alpha 和图集留白。
+- 保留全部 7,103 个原有字符。苹方不包含的 100 个特殊符号沿用汉化包字形。
+- 本包保留原字符集；原汉化字体本来就没有的字符不会因此新增。
+- preview.png 使用实际 .xnb 图集绘制，不是游戏截图。
+- 本包由已有苹方字形生成，供本次个人使用；未包含游戏程序或汉化文本。
+
+已验证和限制
+通过：原 XNB 字节往返、新 XNB 解析、字符表、自然字宽、行高、图集边界、RGBA 预乘格式、包内 SHA256。
+字体资源以 XNA 4 SpriteFont / Windows XNB v5 无压缩格式输出。
+未进行游戏启动和实际游戏内测试。
+PowerShell 脚本未在 Windows 环境执行验证；手动安装不依赖这些脚本。
+由于字形高度和裁切位置有变化，个别固定高度控件仍需游戏内确认。
+
+可复现生成
+tools 中附 Python 构建源码和 requirements.txt。
+准备原始 C 版汉化压缩包和PingFang.ttc，然后：
+python3 -m pip install -r tools/requirements.txt
+python3 tools/build_pingfang.py --patch Version-C-Chinese-Patch-0.6.1-Beta.zip --font /你的路径/PingFang.ttc --index 3 --out ./rebuilt
+索引 3 必须对应 PingFang SC Regular，脚本会检查；不同 macOS 版本可能要调整 --index。
+
+模板来源
+https://github.com/1899-000/Underrail_Chinese_translation_C/releases/tag/v0.6.1%E6%B5%8B%E8%AF%95%E7%89%88
+原汉化说明中标注字体文件来自 wiike 汉化补丁。
+manifest.json 记录每个资源的原始/生成 SHA256 与保留字形清单。

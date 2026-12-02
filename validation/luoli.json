@@ -1,0 +1,12 @@
+{
+  "font_files": 73,
+  "unique_fonts": 2,
+  "charset_per_font": 7103,
+  "fallback_per_font": 15,
+  "zip_crc": "PASS",
+  "sha256": "PASS",
+  "game_tested": false,
+  "powershell_tested": false,
+  "package_bytes": 164239227,
+  "package_sha256": "a7701e6ee70768968bdab6e07993afd1f49853ff322d7b6abf869b5ffd3b35b6"
+}

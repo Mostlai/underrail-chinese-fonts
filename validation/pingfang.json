@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "font_files": 73,
+  "natural_advance_checks": 14006,
+  "zip_crc": "PASS",
+  "sha256": "PASS",
+  "game_tested": false,
+  "powershell_tested": false,
+  "package_bytes": 155508001,
+  "package_sha256": "38027fb589837cb05826ff68f060c646b2b289df4502b86fc920931a9a9d97c8"
+}
